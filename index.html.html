@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Page</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:sans-serif;
+  background:#ffd6e0;
+  padding:30px;
+}
+
+button{
+  padding:12px 22px;
+  margin:10px;
+  font-size:18px;
+  border:none;
+  border-radius:8px;
+}
+
+#yesBtn{ background:#ff4d6d; color:white; }
+#noBtn{ background:#999; color:white; position:absolute; }
+
+#celebrate{
+  font-size:24px;
+  color:#ff0055;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Enter your name ❤️</h2>
+<input type="text" id="name" placeholder="Your name">
+<br><br>
+
+<h3>Will you be my Valentine?</h3>
+
+<button id="yesBtn" onclick="yes()">Yes</button>
+<button id="noBtn" onmouseover="moveNo()">No</button>
+
+<div id="celebrate"></div>
+
+<script>
+
+function yes(){
+  let name = document.getElementById("name").value;
+  if(name==""){ name="You"; }
+
+  document.getElementById("celebrate").innerHTML =
+  "Yay " + name + " ❤️ You made my day!";
+}
+
+function moveNo(){
+  let x = Math.random() * window.innerWidth - 100;
+  let y = Math.random() * window.innerHeight - 100;
+
+  let btn = document.getElementById("noBtn");
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+</script>
+
+</body>
+</html>
